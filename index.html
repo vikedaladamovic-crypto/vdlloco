@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VDL - Locoworks</title>
+<meta name="description" content="Fanspage VDL Locoworks - aplikasi, lokomotif, dan gerbong Trainz.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0b1e3a;--blue:#1450b4;--orange:#f26722;--teal:#0e9f8a;--ink:#16233a;--mut:#5b6b82;--bg:#f4f7fc;--card:#fff}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:50;background:#fff;transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(11,30,58,.16)}
+.nav{max-width:1140px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.logo{height:52px;width:auto;object-fit:contain}
+.brand small{display:block;color:var(--mut);font-size:12px;margin-top:-6px}
+.menu{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.menu a,.menu button{padding:8px 12px;border-radius:8px;font-size:14px;font-weight:600;color:var(--navy);background:none;border:0;cursor:pointer;font-family:inherit;position:relative}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.menu a:hover{background:#eef3fd}
+.btn-login{background:var(--blue)!important;color:#fff!important}
+.btn-login:hover{background:var(--navy)!important}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #d5deee;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer}
+.hero{position:relative;overflow:hidden;color:#fff;min-height:520px;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background:url('assets/hero-cc205.jpg') center/cover;animation:heroZoom 14s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,40,.82),rgba(6,18,40,.35) 60%,rgba(6,18,40,.1))}
+@keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero-in{position:relative;z-index:2;max-width:1140px;margin:auto;padding:70px 18px;width:100%}
+.hero .tag{display:inline-block;background:var(--orange);padding:4px 14px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.12;margin:16px 0 10px;max-width:640px}
+.hero p{max-width:560px;color:#dbe7fb;font-size:17px}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:700;background:var(--orange);color:#fff;transition:transform .25s,box-shadow .25s;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(242,103,34,.35)}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5)}
+.btn.blue{background:var(--blue)}
+.btn.blue:hover{box-shadow:0 12px 24px rgba(20,80,180,.35)}
+.profile{margin-top:34px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:16px;padding:16px 20px;display:flex;gap:18px;align-items:center;max-width:560px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.profile img{height:54px}
+.profile .num{font-weight:800;font-size:20px;color:var(--navy)}
+.profile .lbl{font-size:12px;color:var(--mut)}
+.fade-up{opacity:0;transform:translateY(26px);animation:fadeUp .9s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+section{padding:64px 18px}
+.wrap{max-width:1140px;margin:auto}
+.kicker{color:var(--orange);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(26px,4vw,38px);color:var(--navy);margin:6px 0 10px}
+.sub{color:var(--mut);max-width:640px;margin-bottom:30px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;padding:26px;box-shadow:0 4px 18px rgba(11,30,58,.07);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(11,30,58,.15)}
+.card h3{color:var(--navy);margin:12px 0 6px;font-size:20px;overflow-wrap:anywhere}
+.card p{color:var(--mut);font-size:15px}
+.card .meta{font-size:13px;color:var(--mut);margin:10px 0;overflow-wrap:anywhere}
+.apk{width:64px;height:64px;border-radius:16px;background:linear-gradient(145deg,#35c759,#1d9e4b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;letter-spacing:.03em;box-shadow:0 10px 22px rgba(29,158,75,.35)}
+.cat-ic{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+.ic-blue{background:linear-gradient(145deg,#2f7bff,#1450b4)}.ic-orange{background:linear-gradient(145deg,#ff8a3d,#f26722)}.ic-teal{background:linear-gradient(145deg,#17c3a5,#0e9f8a)}
+.choice{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.empty{border:2px dashed #c3d2ea;border-radius:18px;padding:54px 20px;text-align:center;color:var(--mut);font-size:22px;font-weight:700;background:#fff}
+.alt{background:#fff}
+.post img{border-radius:12px;margin-bottom:12px}
+.post .date{font-size:12px;color:var(--mut)}
+footer{background:var(--navy);color:#c9d8f2;padding:54px 18px 26px}
+.foot{max-width:1140px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+footer h4{color:#fff;letter-spacing:.1em;margin-bottom:14px}
+footer a{display:block;padding:5px 0;transition:color .25s,transform .25s}
+footer a:hover{color:#fff;transform:translateX(4px)}
+.foot-logo{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block}
+.foot-logo img{height:52px}
+.copy{max-width:1140px;margin:34px auto 0;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:13px}
+.floats{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:12px}
+.floats a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:24px;box-shadow:0 12px 26px rgba(0,0,0,.3);animation:pop .6s ease both;position:relative}
+.floats a::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid currentColor;opacity:.45;animation:pulse 2s infinite}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes pulse{0%{transform:scale(.9);opacity:.5}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
+.f-fb{background:#1877f2;color:#fff}.f-wa{background:#25d366;color:#fff;animation-delay:.15s}
+.modal{position:fixed;inset:0;background:rgba(6,18,40,.6);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:18px;padding:28px;width:100%;max-width:560px;max-height:90vh;overflow:auto;animation:fadeUp .4s ease}
+.box h3{color:var(--navy);margin-bottom:14px;font-size:22px}
+label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid #ccd8ec;border-radius:10px;font-family:inherit;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.err{color:#c62828;font-size:14px;margin-top:10px;min-height:20px}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn.gray{background:#e7edf8;color:var(--navy)}
+.btn.red{background:#c62828}
+.adminbar{display:none;background:#fff3e8;border-bottom:1px solid #ffd9bd;padding:10px 18px;text-align:center;font-size:14px;font-weight:600}
+.adminbar.on{display:block}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:820px){
+ .burger{display:block}
+ .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 18px;box-shadow:0 18px 30px rgba(11,30,58,.15)}
+ .menu.open{display:flex;animation:fadeUp .35s ease}
+ .brand small{display:none}
+ .profile{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.fade-up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+ <div class="nav">
+  <a href="#beranda"><img class="logo" src="assets/logo-vdl.jpg" alt="VDL Locoworks"></a>
+  <div class="brand"><small>Trainz Content Creator</small></div>
+  <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+  <nav class="menu" id="menu">
+   <a href="#tentang">Tentang Kami</a>
+   <a href="#aplikasi">Aplikasi</a>
+   <a href="#lokomotif-hidrolik">Lokomotif Hidrolik</a>
+   <a href="#lokomotif-elektrik">Lokomotif Elektrik</a>
+   <a href="#gerbong">Gerbong</a>
+   <a href="#galeri">Galeri</a>
+   <a href="#kontak">Kontak</a>
+   <button class="btn-login" onclick="openLogin()">Login Admin</button>
+  </nav>
+ </div>
+</header>
+<div class="adminbar" id="adminbar">Mode Admin aktif — <a href="#" onclick="openPanel();return false" style="color:var(--orange)">buka Panel Admin</a> · <a href="#" onclick="logout();return false" style="color:#c62828">Logout</a></div>
+
+<div class="hero" id="beranda">
+ <div class="hero-bg"></div>
+ <div class="hero-in">
+  <span class="tag fade-up d1">Fanspage Trainz Indonesia</span>
+  <h1 class="fade-up d2">VDL - Locoworks</h1>
+  <p class="fade-up d3">Aplikasi, lokomotif CC 205, dan konten Trainz karya VDL Locoworks. Download produknya, ikuti update terbarunya.</p>
+  <div class="cta fade-up d4">
+   <a class="btn" href="#aplikasi">Lihat Aplikasi</a>
+   <a class="btn ghost" href="#kategori">Jelajahi Kategori</a>
+  </div>
+  <div class="profile fade-up d4">
+   <img src="assets/logo-vdl.jpg" alt="Logo VDL Locoworks">
+   <div><div class="num">214</div><div class="lbl">Pengikut</div></div>
+   <div><div class="num">3</div><div class="lbl">Produk Aplikasi</div></div>
+   <div><div class="num">CC 205</div><div class="lbl">Lokomotif Andalan</div></div>
+  </div>
+ </div>
+</div>
+
+<section id="tentang">
+ <div class="wrap reveal">
+  <div class="kicker">Tentang Kami</div>
+  <h2>VDL - Locoworks</h2>
+  <p class="sub">VDL Locoworks adalah fanspage pembuat konten Trainz: aplikasi pendukung seperti prisma2im.apk, lokomotif hidrolik dan elektrik, serta gerbong. Semua produk bisa diunduh lewat tombol download di halaman Aplikasi.</p>
+ </div>
+</section>
+
+<section id="kategori" class="alt">
+ <div class="wrap">
+  <div class="reveal"><div class="kicker">Kategori</div><h2>Jelajahi Kategori</h2>
+  <p class="sub">Pilih kategori konten VDL Locoworks.</p></div>
+  <div class="grid">
+   <div class="card reveal"><div class="cat-ic ic-blue">▦</div><h3>Aplikasi</h3>
+    <p>Aplikasi Android pendukung pembuatan konten Trainz.</p>
+    <div class="choice"><a class="btn blue" href="#aplikasi">Buka Halaman Aplikasi</a></div></div>
+   <div class="card reveal"><div class="cat-ic ic-orange">🚂</div><h3>Locomotif</h3>
+    <p>Lokomotif Trainz, pilih jenis penggeraknya.</p>
+    <div class="choice"><a class="btn" href="#lokomotif-hidrolik">Hidrolik</a><a class="btn blue" href="#lokomotif-elektrik">Elektrik</a></div></div>
+   <div class="card reveal"><div class="cat-ic ic-teal">▤</div><h3>Gerbong</h3>
+    <p>Koleksi gerbong Trainz VDL Locoworks.</p>
+    <div class="choice"><a class="btn blue" href="#gerbong">Buka Halaman Gerbong</a></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="aplikasi">
+ <div class="wrap">
+  <div class="reveal"><div class="kicker">Aplikasi</div><h2>Produk Aplikasi</h2>
+  <p class="sub">Download langsung dari Google Drive.</p></div>
+  <div class="grid" id="produkGrid"></div>
+  <div class="grid" id="posts-aplikasi" style="margin-top:20px"></div>
+ </div>
+</section>
+
+<section id="lokomotif-hidrolik" class="alt">
+ <div class="wrap">
+  <div class="reveal"><div class="kicker">Locomotif</div><h2>Lokomotif Hidrolik</h2>
+  <div class="choice"><a class="btn" href="#lokomotif-hidrolik">Hidrolik</a><a class="btn blue" href="#lokomotif-elektrik">Elektrik</a></div></div>
+  <div id="posts-lokomotif-hidrolik" style="margin-top:26px"></div>
+ </div>
+</section>
+
+<section id="lokomotif-elektrik">
+ <div class="wrap">
+  <div class="reveal"><div class="kicker">Locomotif</div><h2>Lokomotif Elektrik</h2>
+  <div class="choice"><a class="btn blue" href="#lokomotif-hidrolik">Hidrolik</a><a class="btn" href="#lokomotif-elektrik">Elektrik</a></div></div>
+  <div id="posts-lokomotif-elektrik" style="margin-top:26px"></div>
+ </div>
+</section>
+
+<section id="gerbong" class="alt">
+ <div class="wrap">
+  <div class="reveal"><div class="kicker">Gerbong</div><h2>Gerbong</h2></div>
+  <div id="posts-gerbong" style="margin-top:10px"></div>
+ </div>
+</section>
+
+<section id="galeri">
+ <div class="wrap">
+  <div class="reveal"><div class="kicker">Dokumentasi</div><h2>Galeri</h2></div>
+  <div class="empty reveal">- Tahap Pengembangan -</div>
+ </div>
+</section>
+
+<section id="kontak" class="alt">
+ <div class="wrap">
+  <div class="reveal"><div class="kicker">Hubungi Kami</div><h2>Kontak &amp; Informasi</h2></div>
+  <div class="grid">
+   <div class="card reveal"><div class="cat-ic" style="background:#1877f2">f</div><h3>Facebook</h3>
+    <p>Facebook: VDL - Locoworks</p>
+    <div class="choice"><a class="btn blue" target="_blank" rel="noopener" href="https://www.facebook.com/share/1AKKTRrXW2/">Buka Fanspage</a></div></div>
+   <div class="card reveal"><div class="cat-ic" style="background:#25d366">✆</div><h3>WhatsApp</h3>
+    <p>WhatsApp: 081999155195</p>
+    <div class="choice"><a class="btn" style="background:#25d366" target="_blank" rel="noopener" href="https://wa.me/6281999155195">Chat WhatsApp</a></div></div>
+   <div class="card reveal"><div class="cat-ic ic-teal">▤</div><h3>Galeri</h3>
+    <p>Dokumentasi masih - Tahap Pengembangan -</p>
+    <div class="choice"><a class="btn blue" href="#galeri">Lihat Galeri</a></div></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="foot">
+  <div><span class="foot-logo"><img src="assets/logo-vdl.jpg" alt="VDL Locoworks"></span>
+   <p style="margin-top:14px">Fanspage konten Trainz: aplikasi, lokomotif CC 205, dan gerbong.</p></div>
+  <div><h4>MENU</h4>
+   <a href="#tentang">Tentang Kami</a><a href="#aplikasi">Aplikasi</a>
+   <a href="#lokomotif-hidrolik">Lokomotif Hidrolik</a><a href="#lokomotif-elektrik">Lokomotif Elektrik</a>
+   <a href="#gerbong">Gerbong</a><a href="#galeri">Galeri</a></div>
+  <div><h4>KONTAK</h4>
+   <a target="_blank" rel="noopener" href="https://www.facebook.com/share/1AKKTRrXW2/">Facebook: VDL - Locoworks</a>
+   <a target="_blank" rel="noopener" href="https://wa.me/6281999155195">WhatsApp: 081999155195</a></div>
+ </div>
+ <div class="copy">© 2026 VDL - Locoworks. Seluruh hak cipta.</div>
+</footer>
+
+<div class="floats">
+ <a class="f-fb" target="_blank" rel="noopener" href="https://www.facebook.com/share/1AKKTRrXW2/" aria-label="Facebook">f</a>
+ <a class="f-wa" target="_blank" rel="noopener" href="https://wa.me/6281999155195" aria-label="WhatsApp">✆</a>
+</div>
+
+<div class="modal" id="loginModal">
+ <div class="box">
+  <h3>Login Admin</h3>
+  <label>Username</label><input id="li-user" autocomplete="username">
+  <label>Password</label><input id="li-pass" type="password" autocomplete="current-password">
+  <div class="err" id="li-err"></div>
+  <div class="row"><button class="btn blue" onclick="doLogin()">Masuk</button>
+  <button class="btn gray" onclick="closeModal('loginModal')">Batal</button></div>
+  <p class="small" style="margin-top:12px">Catatan: versi download ini panel adminnya berjalan di browser (localStorage), jadi postingan tersimpan di perangkat/browser yang dipakai admin.</p>
+ </div>
+</div>
+
+<div class="modal" id="panelModal">
+ <div class="box">
+  <h3>Panel Admin</h3>
+  <h4 style="color:var(--navy)">Tambah Postingan</h4>
+  <label>Posting di Mana</label>
+  <select id="po-cat">
+   <option value="aplikasi">Aplikasi</option>
+   <option value="lokomotif-hidrolik">Lokomotif Hidrolik</option>
+   <option value="lokomotif-elektrik">Lokomotif Elektrik</option>
+   <option value="gerbong">Gerbong</option>
+  </select>
+  <label>Judul</label><input id="po-title">
+  <label>Isi / Penjelasan</label><textarea id="po-body"></textarea>
+  <label>URL Gambar (opsional)</label><input id="po-img" placeholder="https://...">
+  <label>Alamat Link (opsional)</label><input id="po-link" placeholder="Boleh tanpa https://">
+  <div class="row"><button class="btn blue" onclick="addPost()">Terbitkan Postingan</button></div>
+  <hr style="margin:24px 0;border:0;border-top:1px solid #e2e9f5">
+  <h4 style="color:var(--navy)">Edit Produk Aplikasi</h4>
+  <div id="editProduk"></div>
+  <div class="row"><button class="btn" onclick="saveProduk()">Simpan Produk</button>
+  <button class="btn gray" onclick="closeModal('panelModal')">Tutup</button>
+  <button class="btn red" onclick="logout()">Logout</button></div>
+ </div>
+</div>
+
+<script>
+// Password admin disimpan sebagai hash SHA-256, bukan teks asli.
+var ADMIN_USER="admin";
+var ADMIN_HASH="3746520cf3953a77d9093adaf3ffdaec337d901d1ef9978eb27b912c6ebe5903";
+var DEFAULT_PRODUK=[
+ {nama:"attachment_pointer_v1.5_update Android 10 Keatas.apk",desc:"Aplikasi Android VDL Locoworks untuk Android 10 ke atas.",link:"https://drive.google.com/file/d/1Q6QSWRQD78HOzetPmEGPrSgtPylpOhvr/view?usp=drivesdk"},
+ {nama:"prismaRTT.apk",desc:"Aplikasi Android prismaRTT dari VDL Locoworks.",link:"https://drive.google.com/file/d/1oLLAGlrVBdOaPJs6LNfu7b4XfJwHXVPA/view?usp=drivesdk"},
+ {nama:"prisma2im.apk",desc:"Konverter model Prisma3D (OBJ + texture) menjadi aset Trainz .im.",link:"https://drive.google.com/file/d/1CdnAb7WEblxSGL06hc6kj08HDfLtsBuO/view?usp=drivesdk"}
+];
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fixLink(u){u=(u||"").trim();if(!u)return"";if(!/^https?:\/\//i.test(u))u="https://"+u;return u}
+function produk(){return ls("vdl_produk",DEFAULT_PRODUK)}
+function posts(){return ls("vdl_posts",[])}
+function isAdmin(){return sessionStorage.getItem("vdl_admin")==="1"}
+
+function renderProduk(){
+ var g=document.getElementById("produkGrid");g.innerHTML="";
+ produk().forEach(function(p){
+  var d=document.createElement("div");d.className="card reveal in";
+  d.innerHTML='<div class="apk">APK</div><h3>'+esc(p.nama)+'</h3><p>'+esc(p.desc)+'</p>'
+   +'<div class="meta">File: '+esc(p.nama)+'</div>'
+   +'<a class="btn blue" target="_blank" rel="noopener" href="'+esc(fixLink(p.link))+'">Download</a>';
+  g.appendChild(d);
+ });
+}
+function renderPosts(){
+ ["aplikasi","lokomotif-hidrolik","lokomotif-elektrik","gerbong"].forEach(function(cat){
+  var box=document.getElementById("posts-"+cat);if(!box)return;
+  var list=posts().filter(function(p){return p.cat===cat});
+  if(!list.length){
+   box.innerHTML=(cat==="aplikasi")?"":'<div class="empty reveal in">-nothing-</div>';
+   return;
+  }
+  box.className="grid";box.innerHTML="";
+  list.slice().reverse().forEach(function(p){
+   var d=document.createElement("div");d.className="card post reveal in";
+   d.innerHTML=(p.img?'<img src="'+esc(fixLink(p.img))+'" alt="">':"")
+    +'<div class="date">'+esc(p.date)+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p>'
+    +(p.link?'<div class="choice"><a class="btn blue" target="_blank" rel="noopener" href="'+esc(fixLink(p.link))+'">Buka Link</a></div>':"")
+    +(isAdmin()?'<div class="choice"><button class="btn red" onclick="delPost('+p.id+')">Hapus</button></div>':"");
+   box.appendChild(d);
+  });
+ });
+}
+function renderAll(){renderProduk();renderPosts();
+ document.getElementById("adminbar").className="adminbar"+(isAdmin()?" on":"");}
+
+function openLogin(){if(isAdmin()){openPanel();return}
+ document.getElementById("loginModal").classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+async function sha256(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+async function doLogin(){
+ var u=document.getElementById("li-user").value.trim();
+ var p=document.getElementById("li-pass").value;
+ if(u===ADMIN_USER&&(await sha256(p))===ADMIN_HASH){
+  sessionStorage.setItem("vdl_admin","1");closeModal("loginModal");renderAll();openPanel();
+ }else document.getElementById("li-err").textContent="Username atau password salah.";
+}
+function logout(){sessionStorage.removeItem("vdl_admin");closeModal("panelModal");renderAll()}
+function openPanel(){
+ if(!isAdmin()){openLogin();return}
+ var e=document.getElementById("editProduk");e.innerHTML="";
+ produk().forEach(function(p,i){
+  e.innerHTML+='<label>Nama produk '+(i+1)+'</label><input id="ep-nama-'+i+'" value="'+esc(p.nama)+'">'
+   +'<label>Penjelasan</label><textarea id="ep-desc-'+i+'">'+esc(p.desc)+'</textarea>'
+   +'<label>Link download</label><input id="ep-link-'+i+'" value="'+esc(p.link)+'">';
+ });
+ document.getElementById("panelModal").classList.add("open");
+}
+function saveProduk(){
+ var arr=produk().map(function(p,i){return{
+  nama:document.getElementById("ep-nama-"+i).value,
+  desc:document.getElementById("ep-desc-"+i).value,
+  link:fixLink(document.getElementById("ep-link-"+i).value)}});
+ save("vdl_produk",arr);renderAll();alert("Produk tersimpan.");
+}
+function addPost(){
+ var t=document.getElementById("po-title").value.trim();
+ if(!t){alert("Judul wajib diisi.");return}
+ var arr=posts();arr.push({id:Date.now(),cat:document.getElementById("po-cat").value,
+  title:t,body:document.getElementById("po-body").value,
+  img:document.getElementById("po-img").value,link:fixLink(document.getElementById("po-link").value),
+  date:new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})});
+ save("vdl_posts",arr);renderAll();
+ document.getElementById("po-title").value="";document.getElementById("po-body").value="";
+ document.getElementById("po-img").value="";document.getElementById("po-link").value="";
+ alert("Postingan terbit di kategori pilihanmu.");
+}
+function delPost(id){save("vdl_posts",posts().filter(function(p){return p.id!==id}));renderAll()}
+
+// Animasi scroll reveal + header shadow (seperti web referensi)
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+ if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+addEventListener("scroll",function(){
+ document.getElementById("hdr").className=scrollY>10?"scrolled":"";});
+document.querySelectorAll("#menu a").forEach(function(a){
+ a.addEventListener("click",function(){document.getElementById("menu").classList.remove("open")})});
+renderAll();
+</script>
+</body>
+</html>
